@@ -1,0 +1,42 @@
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: box-shadow 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+  border: 1px solid var(--border-soft);
+}
+
+.action-btn__icon {
+  font-size: 1rem;
+}
+
+.action-btn--primary {
+  background: linear-gradient(135deg, var(--accent), var(--o-color));
+  color: #fff;
+  box-shadow: 0 8px 24px -8px var(--accent-glow);
+  border: none;
+}
+
+.action-btn--primary:hover {
+  box-shadow: 0 10px 30px -6px var(--accent-glow);
+}
+
+.action-btn--ghost {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.action-btn--ghost:hover {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+}
+
+.action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

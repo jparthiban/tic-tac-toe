@@ -1,0 +1,22 @@
+.particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+}
+
+.particle--cyan {
+  background: var(--x-color);
+}
+
+.particle--magenta {
+  background: var(--o-color);
+}

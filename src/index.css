@@ -1,0 +1,130 @@
+/* =========================================================
+   GLOBAL DESIGN TOKENS
+   A dark, neon-arcade theme with a light counterpart.
+   Everything downstream (components) consumes these variables
+   so the whole app can retheme instantly by flipping
+   data-theme on <html>.
+   ========================================================= */
+
+:root {
+  /* Fonts */
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+
+  /* Radii & timing */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- DARK THEME (default) ---------- */
+:root,
+[data-theme='dark'] {
+  --bg-0: #0a0d1a;
+  --bg-1: #10142b;
+  --bg-2: #191d3d;
+  --bg-gradient: radial-gradient(circle at 20% 15%, #1b1f45 0%, #0a0d1a 55%),
+    radial-gradient(circle at 85% 80%, #241638 0%, transparent 55%);
+
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --border-soft: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --text-primary: #f4f6ff;
+  --text-muted: #8b90b8;
+  --text-faint: #5b6089;
+
+  --x-color: #00f0ff;
+  --x-glow: rgba(0, 240, 255, 0.55);
+  --o-color: #ff2e9a;
+  --o-glow: rgba(255, 46, 154, 0.55);
+
+  --accent: #7b5cff;
+  --accent-glow: rgba(123, 92, 255, 0.5);
+  --gold: #ffd166;
+  --success: #37e59a;
+  --danger: #ff5c72;
+
+  --shadow-elev: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- LIGHT THEME ---------- */
+[data-theme='light'] {
+  --bg-0: #eef0fb;
+  --bg-1: #e4e8fb;
+  --bg-2: #dde1f7;
+  --bg-gradient: radial-gradient(circle at 20% 10%, #ffffff 0%, #e7ebfb 55%),
+    radial-gradient(circle at 85% 85%, #dfe3ff 0%, transparent 55%);
+
+  --surface: rgba(255, 255, 255, 0.6);
+  --surface-strong: rgba(255, 255, 255, 0.85);
+  --border-soft: rgba(20, 25, 60, 0.08);
+  --border-strong: rgba(20, 25, 60, 0.16);
+
+  --text-primary: #12142b;
+  --text-muted: #565b82;
+  --text-faint: #8286a8;
+
+  --x-color: #0091ff;
+  --x-glow: rgba(0, 145, 255, 0.35);
+  --o-color: #e4007c;
+  --o-glow: rgba(228, 0, 124, 0.3);
+
+  --accent: #6a4bff;
+  --accent-glow: rgba(106, 75, 255, 0.3);
+  --gold: #c98a00;
+  --success: #1fa971;
+  --danger: #e0304a;
+
+  --shadow-elev: 0 20px 60px rgba(20, 25, 60, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-gradient), var(--bg-0);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background 0.5s var(--ease), color 0.5s var(--ease);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--accent-glow);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+}

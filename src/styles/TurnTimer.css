@@ -1,0 +1,26 @@
+.turn-timer {
+  width: min(88vw, 360px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.turn-timer__track {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  overflow: hidden;
+}
+
+.turn-timer__bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 1s linear, background 0.3s var(--ease);
+}
+
+.turn-timer__label {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
